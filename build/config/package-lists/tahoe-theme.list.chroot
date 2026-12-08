@@ -1,6 +1,5 @@
-qt5-style-kvantum
-qt5ct
-papirus-icon-theme
+# Tipografías y herramientas para el tema estilo macOS
 fonts-inter
-breeze
-breeze-gtk-theme
+fonts-jetbrains-mono
+fonts-noto-color-emoji
+fonts-noto-core

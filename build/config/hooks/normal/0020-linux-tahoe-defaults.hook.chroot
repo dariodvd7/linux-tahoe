@@ -1,0 +1,52 @@
+#!/bin/sh
+# Ajustes del sistema que no se pueden hacer solo copiando archivos.
+set -e
+
+# ---- Calamares: usar el branding de Linux Tahoe
+if [ -f /etc/calamares/settings.conf ]; then
+    sed -i 's/^branding:.*/branding: tahoe/' /etc/calamares/settings.conf
+fi
+
+# Mac mini 2012 (EFI de Apple) solo arranca desde la ruta estándar
+# /EFI/BOOT/BOOTX64.EFI: pedirle a Calamares que instale GRUB también ahí.
+BL=/etc/calamares/modules/bootloader.conf
+if [ -f "$BL" ]; then
+    if grep -q '^installEFIFallback:' "$BL"; then
+        sed -i 's/^installEFIFallback:.*/installEFIFallback: true/' "$BL"
+    else
+        printf '\ninstallEFIFallback: true\n' >> "$BL"
+    fi
+    sed -i 's/^efiBootloaderId:.*/efiBootloaderId: "linuxtahoe"/' "$BL"
+fi
+
+# Acceso directo del instalador con nuestro nombre e ícono
+for f in /usr/share/applications/install-debian.desktop /etc/skel/Desktop/install-debian.desktop; do
+    [ -f "$f" ] || continue
+    sed -i -e 's/^Name=.*/Name=Instalar Linux Tahoe/' \
+           -e '/^Name\[/d' \
+           -e 's/^Icon=.*/Icon=linux-tahoe/' "$f"
+done
+
+# GRUB del sistema instalado: nombre en el menú
+mkdir -p /etc/default/grub.d
+cat > /etc/default/grub.d/linux-tahoe.cfg <<'GRUB'
+GRUB_DISTRIBUTOR="Linux Tahoe"
+GRUB_TIMEOUT=3
+GRUB
+
+# WhiteSur no trae ícono con logo de Apple, pero por las dudas el ícono del
+# menú del sistema y el del distribuidor apuntan a nuestro logo.
+for theme in /usr/share/icons/WhiteSur /usr/share/icons/WhiteSur-light /usr/share/icons/WhiteSur-dark; do
+    [ -d "$theme" ] || continue
+    find "$theme" \( -name 'start-here*' -o -name 'distributor-logo*' -o -name 'debian-logo*' \) \
+        -exec ln -sf /usr/share/icons/hicolor/scalable/apps/linux-tahoe.svg {} \;
+done
+
+# Cachés de íconos
+for d in /usr/share/icons/*/; do
+    [ -f "$d/index.theme" ] && gtk-update-icon-cache -q -f "$d" 2>/dev/null || true
+done
+
+# Servicios
+systemctl enable mbpfan.service 2>/dev/null || true
+systemctl enable zramswap.service 2>/dev/null || true
