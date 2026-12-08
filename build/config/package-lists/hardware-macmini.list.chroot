@@ -3,6 +3,15 @@
 firmware-linux
 firmware-misc-nonfree
 firmware-brcm80211
+# Firmware explícito: --firmware-chroot está en false porque instalaba todos los
+# instaladores de firmware (b43legacy baja de un host de OpenWrt que no resuelve).
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-intel-graphics
+firmware-amd-graphics
+firmware-intel-sound
+firmware-sof-signed
 # WiFi Broadcom BCM4331: driver b43; el instalador baja el firmware al construir la ISO
 firmware-b43-installer
 b43-fwcutter

@@ -20,12 +20,24 @@ if [ -f "$BL" ]; then
 fi
 
 # Acceso directo del instalador con nuestro nombre e ícono
-for f in /usr/share/applications/install-debian.desktop /etc/skel/Desktop/install-debian.desktop; do
+# calamares-settings-debian 13 lo llama calamares-install-debian.desktop; su autostart
+# lo copia al escritorio del usuario live al iniciar sesión.
+for f in /usr/share/applications/calamares-install-debian.desktop \
+         /usr/share/applications/install-debian.desktop /etc/skel/Desktop/install-debian.desktop; do
     [ -f "$f" ] || continue
     sed -i -e 's/^Name=.*/Name=Instalar Linux Tahoe/' \
            -e '/^Name\[/d' \
            -e 's/^Icon=.*/Icon=linux-tahoe/' "$f"
 done
+
+# ---- Zona horaria. live-config (componente tzdata) solo toma las dos primeras partes
+# de timezone=: America/Argentina/Buenos_Aires termina en America/Argentina y tzdata
+# cae en America/Adak (UTC-10); sin el parámetro pone Etc/UTC. Se fija acá y se marca
+# el componente como ya ejecutado para que live-config no la pise al arrancar.
+ln -sf /usr/share/zoneinfo/America/Argentina/Buenos_Aires /etc/localtime
+echo "America/Argentina/Buenos_Aires" > /etc/timezone
+mkdir -p /var/lib/live/config
+touch /var/lib/live/config/tzdata
 
 # GRUB del sistema instalado: nombre en el menú
 mkdir -p /etc/default/grub.d

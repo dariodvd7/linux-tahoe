@@ -15,3 +15,7 @@ build/binary.modified_timestamps
 build/chroot.files
 build/chroot.packages.*
 *.iso
+
+# Pruebas locales en VM y logs de build
+vm-shots/
+build-run*.log

@@ -55,8 +55,7 @@ tasks.writeConfig("launchers", [
     "applications:org.kde.konsole.desktop",
     "applications:org.kde.kate.desktop",
     "applications:org.kde.discover.desktop",
-    "applications:systemsettings.desktop",
-    "applications:install-debian.desktop"
+    "applications:systemsettings.desktop"
 ]);
 tasks.writeConfig("showOnlyCurrentDesktop", false);
 tasks.writeConfig("indicateAudioStreams", true);
