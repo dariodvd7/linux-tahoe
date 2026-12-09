@@ -1,7 +1,10 @@
 #!/bin/sh
 set -e
-mkdir -p binary/boot/grub/fonts
-if [ -f chroot/usr/share/grub/unicode.pf2 ]; then
-    cp chroot/usr/share/grub/unicode.pf2 binary/boot/grub/fonts/unicode.pf2
-    cp chroot/usr/share/grub/unicode.pf2 binary/boot/grub/unicode.pf2
+# live-build (20250505) ejecuta los hooks .binary con el directorio actual en binary/.
+# Por las dudas, aceptar también que lo corran desde la raíz del build.
+[ -d binary ] && cd binary
+mkdir -p boot/grub/fonts
+if [ -f ../chroot/usr/share/grub/unicode.pf2 ]; then
+    cp ../chroot/usr/share/grub/unicode.pf2 boot/grub/fonts/unicode.pf2
+    cp ../chroot/usr/share/grub/unicode.pf2 boot/grub/unicode.pf2
 fi

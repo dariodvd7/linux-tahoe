@@ -1,0 +1,31 @@
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__WhiteSur
+# Botones a la izquierda, como en macOS: cerrar, minimizar, maximizar
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+BorderSize=None
+BorderSizeAuto=false
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+magiclampEnabled=true
+squashEnabled=false
+slidingpopupsEnabled=true
+wobblywindowsEnabled=false
+
+# Desenfoque del "vidrio". Lo ajusta Preferencias del sistema > Apariencia Tahoe
+# (intensidad 60 = BlurStrength 9). En una Intel HD 4000 lenta: bajar la intensidad.
+[Effect-blur]
+BlurStrength=9
+NoiseStrength=1
+
+[Effect-overview]
+BorderActivate=9
+
+[ElectricBorders]
+TopLeft=None
+
+[Windows]
+BorderlessMaximizedWindows=false

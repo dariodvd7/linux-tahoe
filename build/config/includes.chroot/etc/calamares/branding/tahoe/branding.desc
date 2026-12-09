@@ -1,0 +1,36 @@
+---
+componentName:  tahoe
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:   true
+windowExpanding:    normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "Linux Tahoe"
+    shortProductName:    "Linux Tahoe"
+    version:             "13"
+    shortVersion:        "13"
+    versionedName:       "Linux Tahoe 13"
+    shortVersionedName:  "Linux Tahoe 13"
+    bootloaderEntryName: "LinuxTahoe"
+    productUrl:          "https://github.com/dariodvd7/linux-tahoe"
+    supportUrl:          "https://github.com/dariodvd7/linux-tahoe/issues"
+    knownIssuesUrl:      "https://github.com/dariodvd7/linux-tahoe/issues"
+    releaseNotesUrl:     "https://github.com/dariodvd7/linux-tahoe"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   SidebarBackground:        "#2b2f6b"
+   SidebarText:              "#ffffff"
+   SidebarTextCurrent:       "#ffffff"
+   SidebarBackgroundCurrent: "#7b4fb8"

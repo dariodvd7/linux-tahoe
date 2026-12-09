@@ -2,6 +2,7 @@ build/cache/
 build/chroot/
 build/binary/
 build/.build/
+build/local/
 build/*.iso
 build/*.iso.zsync
 build/*.files
@@ -9,6 +10,12 @@ build/*.contents
 build/*.packages
 build/*.packages.install
 build/*.packages.live
-build/build.log
+build/*.log
 build/binary.modified_timestamps
+build/chroot.files
+build/chroot.packages.*
 *.iso
+
+# Pruebas locales en VM y logs de build
+vm-shots/
+build-run*.log

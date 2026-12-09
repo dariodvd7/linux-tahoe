@@ -1,0 +1,64 @@
+#!/bin/sh
+# Ajustes del sistema que no se pueden hacer solo copiando archivos.
+set -e
+
+# ---- Calamares: usar el branding de Linux Tahoe
+if [ -f /etc/calamares/settings.conf ]; then
+    sed -i 's/^branding:.*/branding: tahoe/' /etc/calamares/settings.conf
+fi
+
+# Mac mini 2012 (EFI de Apple) solo arranca desde la ruta estándar
+# /EFI/BOOT/BOOTX64.EFI: pedirle a Calamares que instale GRUB también ahí.
+BL=/etc/calamares/modules/bootloader.conf
+if [ -f "$BL" ]; then
+    if grep -q '^installEFIFallback:' "$BL"; then
+        sed -i 's/^installEFIFallback:.*/installEFIFallback: true/' "$BL"
+    else
+        printf '\ninstallEFIFallback: true\n' >> "$BL"
+    fi
+    sed -i 's/^efiBootloaderId:.*/efiBootloaderId: "linuxtahoe"/' "$BL"
+fi
+
+# Acceso directo del instalador con nuestro nombre e ícono
+# calamares-settings-debian 13 lo llama calamares-install-debian.desktop; su autostart
+# lo copia al escritorio del usuario live al iniciar sesión.
+for f in /usr/share/applications/calamares-install-debian.desktop \
+         /usr/share/applications/install-debian.desktop /etc/skel/Desktop/install-debian.desktop; do
+    [ -f "$f" ] || continue
+    sed -i -e 's/^Name=.*/Name=Instalar Linux Tahoe/' \
+           -e '/^Name\[/d' \
+           -e 's/^Icon=.*/Icon=linux-tahoe/' "$f"
+done
+
+# ---- Zona horaria. live-config (componente tzdata) solo toma las dos primeras partes
+# de timezone=: America/Argentina/Buenos_Aires termina en America/Argentina y tzdata
+# cae en America/Adak (UTC-10); sin el parámetro pone Etc/UTC. Se fija acá y se marca
+# el componente como ya ejecutado para que live-config no la pise al arrancar.
+ln -sf /usr/share/zoneinfo/America/Argentina/Buenos_Aires /etc/localtime
+echo "America/Argentina/Buenos_Aires" > /etc/timezone
+mkdir -p /var/lib/live/config
+touch /var/lib/live/config/tzdata
+
+# GRUB del sistema instalado: nombre en el menú
+mkdir -p /etc/default/grub.d
+cat > /etc/default/grub.d/linux-tahoe.cfg <<'GRUB'
+GRUB_DISTRIBUTOR="Linux Tahoe"
+GRUB_TIMEOUT=3
+GRUB
+
+# WhiteSur no trae ícono con logo de Apple, pero por las dudas el ícono del
+# menú del sistema y el del distribuidor apuntan a nuestro logo.
+for theme in /usr/share/icons/WhiteSur /usr/share/icons/WhiteSur-light /usr/share/icons/WhiteSur-dark; do
+    [ -d "$theme" ] || continue
+    find "$theme" \( -name 'start-here*' -o -name 'distributor-logo*' -o -name 'debian-logo*' \) \
+        -exec ln -sf /usr/share/icons/hicolor/scalable/apps/linux-tahoe.svg {} \;
+done
+
+# Cachés de íconos
+for d in /usr/share/icons/*/; do
+    [ -f "$d/index.theme" ] && gtk-update-icon-cache -q -f "$d" 2>/dev/null || true
+done
+
+# Servicios
+systemctl enable mbpfan.service 2>/dev/null || true
+systemctl enable zramswap.service 2>/dev/null || true

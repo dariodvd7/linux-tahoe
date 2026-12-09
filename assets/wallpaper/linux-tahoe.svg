@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <!-- Fondo de Linux Tahoe: lago de montaña al atardecer. Arte original del proyecto (CC BY-SA 4.0). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2367"/>
+      <stop offset="0.35" stop-color="#4a3a9e"/>
+      <stop offset="0.62" stop-color="#b65fa8"/>
+      <stop offset="0.78" stop-color="#f3946c"/>
+      <stop offset="0.9" stop-color="#ffc98a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.62" cy="0.58" r="0.35">
+      <stop offset="0" stop-color="#fff1cf" stop-opacity="0.95"/>
+      <stop offset="0.25" stop-color="#ffc98a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a5fb5"/>
+      <stop offset="1" stop-color="#a879b3"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f3480"/>
+      <stop offset="1" stop-color="#5b4a92"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1d4a"/>
+      <stop offset="1" stop-color="#2a2760"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e79a86"/>
+      <stop offset="0.18" stop-color="#6a5aa8"/>
+      <stop offset="0.6" stop-color="#1d3f7c"/>
+      <stop offset="1" stop-color="#0c1b45"/>
+    </linearGradient>
+    <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#sky)"/>
+  <rect width="3840" height="2160" fill="url(#sun)"/>
+  <circle cx="2380" cy="1250" r="120" fill="#fff4d9" opacity="0.9"/>
+  <!-- cordillera lejana -->
+  <path fill="url(#far)" opacity="0.85" d="M0 1330 L260 1210 L470 1270 L760 1080 L980 1190 L1240 1050 L1500 1180 L1720 1120 L1960 1230 L2240 1110 L2520 1220 L2800 1060 L3060 1180 L3340 1100 L3600 1200 L3840 1150 L3840 1420 L0 1420 Z"/>
+  <!-- cordillera media con nieve -->
+  <path fill="url(#mid)" d="M0 1400 L340 1180 L560 1290 L900 960 L1180 1240 L1420 1140 L1700 1330 L2050 1100 L2380 1340 L2700 1020 L3010 1290 L3300 1160 L3600 1330 L3840 1250 L3840 1460 L0 1460 Z"/>
+  <path fill="#e9e3f7" opacity="0.85" d="M900 960 L980 1040 L940 1030 L905 1070 L870 1035 L835 1040 Z"/>
+  <path fill="#e9e3f7" opacity="0.85" d="M2700 1020 L2780 1095 L2740 1088 L2705 1125 L2670 1092 L2630 1098 Z"/>
+  <!-- costa cercana -->
+  <path fill="url(#near)" d="M0 1480 L220 1380 L520 1450 L760 1360 L1060 1460 L1300 1420 L1600 1470 L3840 1470 L3840 1500 L0 1500 Z"/>
+  <path fill="url(#near)" d="M2300 1470 L2600 1400 L2900 1440 L3200 1350 L3500 1420 L3840 1380 L3840 1500 L2300 1500 Z"/>
+  <!-- lago -->
+  <rect y="1490" width="3840" height="670" fill="url(#lake)"/>
+  <!-- reflejos -->
+  <g filter="url(#blur)" opacity="0.35">
+    <path fill="#5b4a92" d="M0 1490 L340 1640 L560 1560 L900 1800 L1180 1590 L1420 1660 L1700 1530 L2050 1700 L2380 1520 L2700 1760 L3010 1560 L3300 1650 L3600 1530 L3840 1590 L3840 1490 Z"/>
+  </g>
+  <g stroke="#ffe1b8" stroke-linecap="round" opacity="0.55">
+    <path d="M2260 1560 H2500" stroke-width="10"/>
+    <path d="M2200 1620 H2560" stroke-width="8"/>
+    <path d="M2290 1690 H2470" stroke-width="7"/>
+    <path d="M2150 1770 H2610" stroke-width="6" opacity="0.7"/>
+    <path d="M2310 1860 H2450" stroke-width="5" opacity="0.6"/>
+  </g>
+</svg>

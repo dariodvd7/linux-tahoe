@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Logo de Linux Tahoe: montañas sobre un lago al atardecer. Arte original del proyecto. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a8c"/>
+      <stop offset="0.55" stop-color="#7b4fb8"/>
+      <stop offset="1" stop-color="#f29a6b"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1fa6c9"/>
+      <stop offset="1" stop-color="#0b4f7a"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="128" cy="128" r="120"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="256" height="256" fill="url(#sky)"/>
+    <circle cx="170" cy="104" r="22" fill="#ffd9a0" opacity="0.95"/>
+    <path d="M0 160 L58 92 L84 120 L120 70 L168 132 L196 108 L256 160 Z" fill="#26305f"/>
+    <path d="M120 70 L134 88 L126 86 L118 96 L110 84 Z" fill="#e8eefc"/>
+    <path d="M0 170 L46 128 L90 160 L140 118 L200 164 L256 140 L256 172 L0 172 Z" fill="#3b2d6b"/>
+    <rect y="168" width="256" height="88" fill="url(#lake)"/>
+    <path d="M40 192 H120 M150 192 H216 M70 212 H186 M96 232 H160" stroke="#bfe9f5" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"/>
+</svg>

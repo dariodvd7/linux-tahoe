@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "Linux Tahoe Project" } ],
+        "Category": "Utilities",
+        "Description": "Fondo de pantalla, brillo, volumen, vidrio y modo día/noche",
+        "Icon": "preferences-system",
+        "Id": "org.linuxtahoe.centrocontrol",
+        "License": "GPL-3.0+",
+        "Name": "Centro de control",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

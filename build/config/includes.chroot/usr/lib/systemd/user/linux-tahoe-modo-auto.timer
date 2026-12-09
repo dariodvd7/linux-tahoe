@@ -1,0 +1,11 @@
+[Unit]
+Description=Linux Tahoe: revisar cada 10 minutos si toca modo día o noche
+PartOf=graphical-session.target
+
+[Timer]
+OnStartupSec=1min
+OnCalendar=*:0/10
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

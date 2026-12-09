@@ -1,0 +1,8 @@
+#!/bin/sh
+# Kvantum (estilo de widgets Qt) para que las apps KDE se vean como el tema WhiteSur.
+# El nombre del paquete Qt6 cambió entre versiones de Debian: probar los dos.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+apt-get install -y qt6-style-kvantum \
+    || apt-get install -y qt-style-kvantum \
+    || echo "WARN: Kvantum no disponible; las apps usarán Breeze"

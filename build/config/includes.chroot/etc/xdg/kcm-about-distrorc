@@ -1,0 +1,5 @@
+[General]
+LogoPath=/usr/share/linux-tahoe/logo.svg
+Name=Linux Tahoe
+Variant=basado en Debian 13
+Website=https://github.com/dariodvd7/linux-tahoe

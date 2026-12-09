@@ -1,0 +1,3 @@
+# El indexador de archivos consume mucho CPU/disco en un Mac mini 2012: apagado por defecto.
+[Basic Settings]
+Indexing-Enabled=false

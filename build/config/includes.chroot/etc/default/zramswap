@@ -1,0 +1,4 @@
+# Swap comprimido en RAM: ayuda mucho en equipos con 4 GB
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Frank Schulenburg"
+            }
+        ],
+        "Id": "MarDeNubes",
+        "License": "CC BY-SA 3.0",
+        "Name": "Golden Gate entre nubes",
+        "Description": "Foto: Frank Schulenburg, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:The_Bridge_(August_2013).jpg"
+    }
+}

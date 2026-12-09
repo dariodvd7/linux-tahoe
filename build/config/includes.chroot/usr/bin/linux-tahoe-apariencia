@@ -1,0 +1,175 @@
+#!/bin/bash
+# linux-tahoe-apariencia: intensidad del vidrio y modo día/noche de Linux Tahoe.
+# Lo usan el módulo "Apariencia Tahoe" de Preferencias del sistema y el widget
+# "Centro de control". Corre como el usuario de la sesión; no necesita root.
+#
+#   linux-tahoe-apariencia estado            imprime clave=valor (para los widgets)
+#   linux-tahoe-apariencia vidrio 0..100     0 = opaco, 100 = máximo vidrio
+#   linux-tahoe-apariencia modo dia|noche|auto
+#   linux-tahoe-apariencia auto              aplica día o noche según la hora (timer)
+#   linux-tahoe-apariencia fondo RUTA        cambia el fondo (carpeta de fondo o imagen)
+#   linux-tahoe-apariencia aplicar           reaplica todo lo guardado
+#   linux-tahoe-apariencia inicio            al iniciar sesión (autostart): aplica el modo la 1.ª vez
+#   linux-tahoe-apariencia brillo [0..100]   lee o cambia el brillo ("-" si la pantalla no lo permite)
+#
+# Valores guardados en ~/.config/linuxtahoerc (por defecto en /etc/xdg/linuxtahoerc).
+# Para una Intel HD 4000 el valor por defecto es 60; si el escritorio va lento,
+# bajarlo a 30 o menos reduce el trabajo del desenfoque de KWin.
+
+set -u
+CFG=linuxtahoerc
+HORA_DIA=${LINUX_TAHOE_HORA_DIA:-7}
+HORA_NOCHE=${LINUX_TAHOE_HORA_NOCHE:-19}
+
+leer()     { kreadconfig6 --file "$CFG" --group "$1" --key "$2" --default "$3"; }
+escribir() { kwriteconfig6 --file "$CFG" --group "$1" --key "$2" "$3"; }
+qdb()      { qdbus6 "$@" >/dev/null 2>&1 || true; }
+script_plasma() { qdb org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$1"; }
+
+intensidad() {
+    local n; n=$(leer Vidrio Intensidad 60)
+    [[ "$n" =~ ^[0-9]+$ ]] || n=60
+    (( n > 100 )) && n=100
+    echo "$n"
+}
+
+modo_efectivo() {
+    local m; m=$(leer Apariencia Modo dia)
+    if [ "$m" = auto ]; then
+        local h; h=$((10#$(date +%H)))
+        if (( h >= HORA_DIA && h < HORA_NOCHE )); then echo dia; else echo noche; fi
+    else
+        echo "$m"
+    fi
+}
+
+tema_kvantum() { [ "$(modo_efectivo)" = noche ] && echo WhiteSurLiquidDark || echo WhiteSurLiquid; }
+
+# Copia de usuario del tema Kvantum ("Tema#"), con la translucidez según la intensidad.
+aplicar_kvantum() {
+    local n=$1 t; t=$(tema_kvantum)
+    local dir="$HOME/.config/Kvantum/$t#"
+    mkdir -p "$dir"
+    cp -f "/usr/share/Kvantum/WhiteSur/$t.svg" "$dir/$t#.svg"
+    local trans=true; (( n == 0 )) && trans=false
+    sed -e "s/^translucent_windows=.*/translucent_windows=$trans/" \
+        -e "s/^blurring=.*/blurring=$trans/" \
+        -e "s/^popup_blurring=.*/popup_blurring=$trans/" \
+        -e "s/^reduce_window_opacity=.*/reduce_window_opacity=$(( n * 40 / 100 ))/" \
+        -e "s/^reduce_menu_opacity=.*/reduce_menu_opacity=$(( n * 45 / 100 ))/" \
+        -e "s/^menu_blur_radius=.*/menu_blur_radius=$(( 4 + n * 12 / 100 ))/" \
+        "/usr/share/Kvantum/WhiteSur/$t.kvconfig" > "$dir/$t#.kvconfig"
+    kwriteconfig6 --file "$HOME/.config/Kvantum/kvantum.kvconfig" --group General --key theme "$t#"
+}
+
+aplicar_vidrio() {
+    local n; n=$(intensidad)
+    local activo=true; (( n == 0 )) && activo=false
+    kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled "$activo"
+    kwriteconfig6 --file kwinrc --group Plugins --key contrastEnabled "$activo"
+    kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength $(( 1 + n * 14 / 100 ))
+    kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength $(( n > 0 ? 1 : 0 ))
+    qdb org.kde.KWin /KWin org.kde.KWin.reconfigure
+    if [ "$activo" = true ]; then
+        qdb org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect blur
+        qdb org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect blur
+    else
+        qdb org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect blur
+    fi
+    local op=translucent; (( n == 0 )) && op=opaque
+    script_plasma "panels().forEach(function(p){ p.opacity = '$op'; })"
+    aplicar_kvantum "$n"   # las apps ya abiertas toman el cambio al reabrirlas
+}
+
+aplicar_modo() {
+    local m; m=$(modo_efectivo)
+    # Decoración: la Aurorae "WhiteSurLiquid" es translúcida y sin desenfoque queda negra,
+    # así que se usa la WhiteSur normal.
+    local colores=WhiteSurLiquid plasma=WhiteSurLiquid aurorae=WhiteSur gtk=WhiteSur-Light iconos=WhiteSur oscuro=0
+    if [ "$m" = noche ]; then
+        colores=WhiteSurLiquidDark plasma=WhiteSurLiquid-dark aurorae=WhiteSur-dark
+        gtk=WhiteSur-Dark iconos=WhiteSur-dark oscuro=1
+    fi
+    [ "$(leer Apariencia Aplicado '')" = "$m" ] && return 0
+    plasma-apply-colorscheme "$colores" >/dev/null 2>&1 || true
+    plasma-apply-desktoptheme "$plasma" >/dev/null 2>&1 || true
+    /usr/lib/x86_64-linux-gnu/libexec/plasma-changeicons "$iconos" >/dev/null 2>&1 || true
+    kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__$aurorae"
+    qdb org.kde.KWin /KWin org.kde.KWin.reconfigure
+    for v in 3.0 4.0; do
+        kwriteconfig6 --file "$HOME/.config/gtk-$v/settings.ini" --group Settings --key gtk-theme-name "$gtk"
+        kwriteconfig6 --file "$HOME/.config/gtk-$v/settings.ini" --group Settings --key gtk-application-prefer-dark-theme "$oscuro"
+    done
+    if command -v gsettings >/dev/null; then
+        gsettings set org.gnome.desktop.interface gtk-theme "$gtk" 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface color-scheme "$([ $oscuro = 1 ] && echo prefer-dark || echo prefer-light)" 2>/dev/null || true
+    fi
+    aplicar_kvantum "$(intensidad)"
+    escribir Apariencia Aplicado "$m"
+}
+
+fondo_imagen() {
+    # Carpeta de paquete de fondo -> la imagen más grande que tenga; imagen -> tal cual.
+    local f=$1
+    if [ -d "$f" ]; then
+        for i in "$f"/contents/images/*; do echo "${i##*/} $i"; done | sort -n | tail -1 | cut -d' ' -f2-
+    else
+        echo "$f"
+    fi
+}
+
+case "${1:-estado}" in
+    estado)
+        f=$(leer Fondo Ruta /usr/share/wallpapers/MarDeNubes)
+        echo "intensidad=$(intensidad)"
+        echo "modo=$(leer Apariencia Modo dia)"
+        echo "modo_efectivo=$(modo_efectivo)"
+        echo "fondo=$f"
+        echo "fondo_imagen=$(fondo_imagen "$f")"
+        ;;
+    vidrio)
+        n=${2:-60}; [[ "$n" =~ ^[0-9]+$ ]] || { echo "uso: $0 vidrio 0..100" >&2; exit 1; }
+        (( n > 100 )) && n=100
+        escribir Vidrio Intensidad "$n"
+        aplicar_vidrio
+        ;;
+    modo)
+        case "${2:-}" in dia|noche|auto) ;; *) echo "uso: $0 modo dia|noche|auto" >&2; exit 1;; esac
+        escribir Apariencia Modo "$2"
+        aplicar_modo
+        ;;
+    auto)
+        [ "$(leer Apariencia Modo dia)" = auto ] && aplicar_modo
+        ;;
+    fondo)
+        [ -e "${2:-}" ] || { echo "uso: $0 fondo RUTA" >&2; exit 1; }
+        plasma-apply-wallpaperimage "$2" >/dev/null 2>&1 || true
+        escribir Fondo Ruta "$2"
+        ;;
+    brillo)
+        d=$(qdbus6 org.kde.ScreenBrightness /org/kde/ScreenBrightness org.kde.ScreenBrightness.DisplaysDBusNames 2>/dev/null | head -1)
+        [ -n "$d" ] || { echo "-"; exit 0; }
+        o=/org/kde/ScreenBrightness/$d
+        max=$(qdbus6 org.kde.ScreenBrightness "$o" org.kde.ScreenBrightness.Display.MaxBrightness 2>/dev/null)
+        [[ "$max" =~ ^[0-9]+$ ]] && (( max > 0 )) || { echo "-"; exit 0; }
+        if [ -n "${2:-}" ]; then
+            qdb org.kde.ScreenBrightness "$o" org.kde.ScreenBrightness.Display.SetBrightness $(( ${2} * max / 100 )) 0
+        else
+            cur=$(qdbus6 org.kde.ScreenBrightness "$o" org.kde.ScreenBrightness.Display.Brightness 2>/dev/null)
+            echo $(( ${cur:-0} * 100 / max ))
+        fi
+        ;;
+    inicio)
+        # Al iniciar sesión. La primera vez ("Aplicado" vacío) aplica el modo completo:
+        # el esquema de colores, Kvantum y GTK se escriben en la configuración del usuario.
+        aplicar_modo
+        ;;
+    aplicar)
+        escribir Apariencia Aplicado ""
+        aplicar_modo
+        aplicar_vidrio
+        ;;
+    *)
+        sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 1
+        ;;
+esac

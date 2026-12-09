@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Apariencia Tahoe
+Comment=Aplica la intensidad del vidrio y el modo día/noche al iniciar sesión
+Exec=linux-tahoe-apariencia inicio
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

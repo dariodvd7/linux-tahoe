@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Linux Tahoe Project" } ],
+        "Category": "",
+        "Description": "Barra superior con menú global y dock flotante abajo",
+        "Id": "org.linuxtahoe.desktop",
+        "License": "GPL-2.0+",
+        "Name": "Linux Tahoe",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

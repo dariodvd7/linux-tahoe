@@ -1,0 +1,5 @@
+# Cmd+Espacio abre la búsqueda (KRunner), como Spotlight.
+# Va en /etc/skel y no en /etc/xdg: kglobalaccel abre este archivo sin la cascada de
+# XDG_CONFIG_DIRS, así que el de /etc/xdg se ignoraba y solo quedaba Alt+Espacio.
+[services][org.kde.krunner.desktop]
+_launch=Meta+Space\tAlt+Space\tAlt+F2\tSearch
