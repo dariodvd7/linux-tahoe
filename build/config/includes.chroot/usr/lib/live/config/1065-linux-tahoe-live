@@ -1,0 +1,65 @@
+#!/bin/sh
+# Linux Tahoe: solo en la sesión live, que la pantalla no se bloquee ni se apague
+# mientras corre el instalador (la clave del usuario live no se muestra en ningún lado).
+# El sistema instalado no corre live-config, así que conserva el bloqueo normal.
+
+. /usr/lib/live/config.sh
+
+Cmdline ()
+{
+	for _PARAMETER in ${LIVE_CONFIG_CMDLINE}
+	do
+		case "${_PARAMETER}" in
+			live-config.username=*|username=*)
+				LIVE_USERNAME="${_PARAMETER#*username=}"
+				;;
+		esac
+	done
+}
+
+Init ()
+{
+	if [ -z "${LIVE_USERNAME}" ] || component_was_executed "linux-tahoe-live"
+	then
+		exit 0
+	fi
+	echo -n " linux-tahoe-live"
+}
+
+Config ()
+{
+	_CFG="/home/${LIVE_USERNAME}/.config"
+	mkdir -p "${_CFG}"
+
+cat > "${_CFG}/kscreenlockerrc" << EOF2
+[Daemon]
+Autolock=false
+LockOnResume=false
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/LinuxTahoe/
+EOF2
+
+cat > "${_CFG}/powerdevilrc" << EOF2
+[AC][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[AC][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[Battery][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=0
+EOF2
+
+	chown -R "${LIVE_USERNAME}:${LIVE_USERNAME}" "${_CFG}"
+	touch /var/lib/live/config/linux-tahoe-live
+}
+
+Cmdline
+Init
+Config
