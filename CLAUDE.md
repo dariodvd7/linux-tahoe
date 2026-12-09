@@ -22,7 +22,8 @@ dentro de Docker.
 - `build/config/package-lists/*.list.chroot`: paquetes (`base`, `kde`, `live`,
   `hardware-macmini`, `tahoe-theme`).
 - `build/config/hooks/normal/`: solo hooks propios (`00xx`). Los default de live-build los
-  regenera `lb config`; no commitearlos. `0010` baja WhiteSur de GitHub, `0020` ajusta
+  regenera `lb config`; no commitearlos. `0003` renombra el menú GRUB de la ISO, `0010` baja
+  WhiteSur de GitHub, `0021` pone el nombre en os-release (con dpkg-divert) y el teclado latam, `0020` ajusta
   Calamares (branding `tahoe`, `installEFIFallback`) e íconos.
 - `build/config/includes.chroot/`: defaults de KDE en `/etc/xdg`, tema global
   `org.linuxtahoe.desktop` (layout de barra superior + dock), fondo, branding de Calamares.

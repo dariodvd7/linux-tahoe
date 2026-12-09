@@ -1,0 +1,30 @@
+#!/bin/sh
+# Nombre del sistema y teclado por defecto.
+set -e
+
+# ---- os-release: la pantalla de bienvenida de Plasma y "Acerca de" muestran NAME y
+# PRETTY_NAME. Se mantiene ID=debian para no romper apt, Calamares ni otras herramientas.
+# dpkg-divert evita que una actualización de base-files vuelva a poner "Debian".
+OSR=/usr/lib/os-release
+if ! dpkg-divert --list "$OSR" | grep -q linux-tahoe; then
+    dpkg-divert --package linux-tahoe --add --rename --divert "$OSR.debian" "$OSR"
+fi
+VERSION_ID="$(. "$OSR.debian"; echo "${VERSION_ID:-13}")"
+sed -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Linux Tahoe '"$VERSION_ID"'"/' \
+    -e 's/^NAME=.*/NAME="Linux Tahoe"/' \
+    -e 's|^HOME_URL=.*|HOME_URL="https://github.com/dariodvd7/linux-tahoe"|' \
+    -e 's|^SUPPORT_URL=.*|SUPPORT_URL="https://github.com/dariodvd7/linux-tahoe/issues"|' \
+    -e 's|^BUG_REPORT_URL=.*|BUG_REPORT_URL="https://github.com/dariodvd7/linux-tahoe/issues"|' \
+    "$OSR.debian" > "$OSR"
+grep -q '^ID_LIKE=' "$OSR" || echo 'ID_LIKE=debian' >> "$OSR"
+grep -q '^LOGO=' "$OSR" && sed -i 's/^LOGO=.*/LOGO=linux-tahoe/' "$OSR" || echo 'LOGO=linux-tahoe' >> "$OSR"
+ln -sf ../usr/lib/os-release /etc/os-release
+
+# ---- Teclado por defecto: español latinoamericano (lo lee Calamares vía localed)
+cat > /etc/default/keyboard <<'KBD'
+XKBMODEL="pc105"
+XKBLAYOUT="latam"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKSPACE="guess"
+KBD

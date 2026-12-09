@@ -1,0 +1,8 @@
+#!/bin/sh
+# Menú de arranque de la ISO: "Linux Tahoe" en lugar de "Live system".
+set -e
+for cfg in binary/boot/grub/grub.cfg binary/boot/grub/install_start.cfg binary/boot/grub/install.cfg; do
+    [ -f "$cfg" ] || continue
+    sed -i -e 's/Live system/Linux Tahoe/g' "$cfg"
+done
+grep -h 'menuentry' binary/boot/grub/*.cfg 2>/dev/null | head -10 || true
