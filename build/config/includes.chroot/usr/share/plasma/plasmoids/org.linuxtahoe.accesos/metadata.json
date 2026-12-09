@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "Linux Tahoe Project" } ],
+        "Category": "Utilities",
+        "Description": "Carpetas frecuentes en un panel de vidrio",
+        "Icon": "folder-favorites",
+        "Id": "org.linuxtahoe.accesos",
+        "License": "GPL-3.0+",
+        "Name": "Accesos",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

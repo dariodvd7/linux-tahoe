@@ -15,9 +15,11 @@ squashEnabled=false
 slidingpopupsEnabled=true
 wobblywindowsEnabled=false
 
+# Desenfoque del "vidrio". Lo ajusta Preferencias del sistema > Apariencia Tahoe
+# (intensidad 60 = BlurStrength 9). En una Intel HD 4000 lenta: bajar la intensidad.
 [Effect-blur]
-BlurStrength=8
-NoiseStrength=2
+BlurStrength=9
+NoiseStrength=1
 
 [Effect-overview]
 BorderActivate=9

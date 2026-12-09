@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Description": "Intensidad del vidrio y modo día o noche",
+        "Icon": "preferences-desktop-theme-global",
+        "Name": "Apariencia Tahoe"
+    },
+    "X-KDE-Keywords": "vidrio,liquid glass,transparencia,desenfoque,modo noche,modo día,oscuro,claro,Tahoe",
+    "X-KDE-System-Settings-Parent-Category": "appearanceandstyle",
+    "X-KDE-Weight": 1
+}

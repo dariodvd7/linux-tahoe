@@ -1,0 +1,26 @@
+#!/bin/sh
+# Compila el módulo "Apariencia Tahoe" de Preferencias del sistema (intensidad del
+# vidrio y modo día/noche). Fuente en /usr/share/linux-tahoe/src/kcm-apariencia.
+# Las herramientas de compilación se instalan solo para esto y se quitan al final.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+SRC=/usr/share/linux-tahoe/src/kcm-apariencia
+DEPS="cmake extra-cmake-modules g++ make qt6-base-dev qt6-declarative-dev libkf6kcmutils-dev libkf6coreaddons-dev"
+
+# Se anota qué había antes para quitar después solo lo que se instaló acá
+# (un autoremove general se llevaría paquetes del sistema que no son de compilación).
+dpkg-query -W -f='${Package}\n' | sort > /tmp/antes.txt
+apt-get install -y --no-install-recommends $DEPS
+B=$(mktemp -d)
+cmake -S "$SRC" -B "$B" -DCMAKE_INSTALL_PREFIX=/usr -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build "$B" -j"$(nproc)"
+cmake --install "$B"
+rm -rf "$B"
+dpkg-query -W -f='${Package}\n' | sort > /tmp/despues.txt
+NUEVOS=$(comm -13 /tmp/antes.txt /tmp/despues.txt)
+apt-get purge -y $NUEVOS
+rm -f /tmp/antes.txt /tmp/despues.txt
+test -f /usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_linuxtahoe.so
+
+# Modo automático: el timer de usuario queda activado para todos
+systemctl --global enable linux-tahoe-modo-auto.timer

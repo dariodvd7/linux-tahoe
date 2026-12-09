@@ -1,0 +1,7 @@
+[Unit]
+Description=Linux Tahoe: modo día/noche automático
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/linux-tahoe-apariencia auto

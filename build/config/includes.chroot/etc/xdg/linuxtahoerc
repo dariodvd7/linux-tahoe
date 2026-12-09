@@ -1,0 +1,12 @@
+# Valores por defecto de "Apariencia Tahoe" (Preferencias del sistema > Apariencia Tahoe).
+# Cada usuario guarda los suyos en ~/.config/linuxtahoerc.
+[Vidrio]
+# 0 = opaco, 100 = máximo. 60 va bien en un Mac mini 2012 (Intel HD 4000).
+Intensidad=60
+
+[Apariencia]
+# dia, noche o auto (día de 7 a 19 h)
+Modo=dia
+
+[Fondo]
+Ruta=/usr/share/wallpapers/MarDeNubes

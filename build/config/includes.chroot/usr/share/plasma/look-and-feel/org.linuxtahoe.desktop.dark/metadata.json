@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Linux Tahoe Project" } ],
+        "Category": "",
+        "Description": "Linux Tahoe en modo noche: vidrio oscuro, mismos paneles",
+        "Id": "org.linuxtahoe.desktop.dark",
+        "License": "GPL-2.0+",
+        "Name": "Linux Tahoe oscuro",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

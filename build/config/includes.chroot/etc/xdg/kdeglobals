@@ -5,7 +5,7 @@ AnimationDurationFactor=0.7
 SingleClick=false
 
 [General]
-ColorScheme=WhiteSur
+ColorScheme=WhiteSurLiquid
 font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 menuFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 toolBarFont=Inter,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1

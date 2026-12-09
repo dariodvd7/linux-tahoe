@@ -37,7 +37,7 @@ Autolock=false
 LockOnResume=false
 
 [Greeter][Wallpaper][org.kde.image][General]
-Image=file:///usr/share/wallpapers/LinuxTahoe/
+Image=file:///usr/share/wallpapers/MarDeNubes/
 EOF2
 
 cat > "${_CFG}/powerdevilrc" << EOF2

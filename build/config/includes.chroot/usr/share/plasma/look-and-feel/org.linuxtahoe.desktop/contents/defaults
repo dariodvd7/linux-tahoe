@@ -2,13 +2,13 @@
 widgetStyle=kvantum
 
 [kdeglobals][General]
-ColorScheme=WhiteSur
+ColorScheme=WhiteSurLiquid
 
 [kdeglobals][Icons]
 Theme=WhiteSur
 
 [plasmarc][Theme]
-name=WhiteSur
+name=WhiteSurLiquid
 
 [kcminputrc][Mouse]
 cursorTheme=WhiteSur-cursors
@@ -25,4 +25,4 @@ Engine=none
 Theme=None
 
 [Wallpaper]
-Image=LinuxTahoe
+Image=MarDeNubes

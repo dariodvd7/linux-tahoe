@@ -3,12 +3,15 @@
 Distribución live e instalable basada en **Debian 13 (trixie)** con **KDE Plasma 6**,
 configurada para verse y usarse como el escritorio de una Mac: barra superior con el
 menú global de la app activa, dock flotante abajo, botones de ventana a la izquierda,
-búsqueda con ⌘+Espacio y efectos translúcidos.
+búsqueda con ⌘+Espacio y vidrio translúcido ("liquid glass") en el dock, la barra, los
+menús, las ventanas y los widgets del escritorio.
 
 **Hardware objetivo:** Mac mini 2012 y similares (Intel Ivy Bridge x86_64, Intel HD 4000,
 EFI de Apple, WiFi Broadcom BCM4331). Funciona en cualquier PC x86_64 con UEFI.
 
-![Fondo de pantalla](assets/wallpaper/preview.png)
+![Escritorio de Linux Tahoe](docs/screenshots/despues.png)
+
+Más capturas y el detalle del vidrio y del modo noche: [docs/APARIENCIA.md](docs/APARIENCIA.md).
 
 ## Qué trae
 
@@ -16,12 +19,14 @@ EFI de Apple, WiFi Broadcom BCM4331). Funciona en cualquier PC x86_64 con UEFI.
 |------------------|-----------------------------------------------------------|
 | Base             | Debian 13 trixie (main, contrib, non-free, non-free-firmware) |
 | Escritorio       | KDE Plasma 6 (Wayland y X11)                              |
-| Tema             | WhiteSur (Plasma, ventanas, Kvantum, íconos, cursores, GTK) |
+| Tema             | WhiteSur Liquid (Plasma, Kvantum) + WhiteSur (ventanas, íconos, cursores, GTK) |
+| Apariencia       | Intensidad del vidrio 0–100 y modo día / noche / automático (Preferencias › Apariencia Tahoe) |
+| Widgets          | "Accesos" (carpetas) y "Centro de control" (fondo, brillo, volumen, vidrio, día/noche) |
 | Tipografía       | Inter (interfaz) y JetBrains Mono (terminal)              |
 | Display manager  | SDDM                                                      |
 | Instalador       | Calamares, con GRUB también en `/EFI/BOOT/BOOTX64.EFI`    |
 | Audio / Red      | PipeWire / NetworkManager                                 |
-| Apps             | Dolphin, Firefox ESR, Konsole, Kate, Discover + Flatpak, VLC |
+| Apps             | Dolphin, Firefox ESR, Gwenview, Kate, Elisa, Konsole, Discover + Flatpak, VLC |
 
 ### Ajustes para el Mac mini 2012
 
@@ -71,6 +76,10 @@ linux-tahoe/
 - `includes.chroot/usr/share/plasma/look-and-feel/org.linuxtahoe.desktop/` es el tema global.
   Su `layouts/org.kde.plasma.desktop-layout.js` crea la barra superior y el dock la primera
   vez que un usuario inicia sesión.
+- `includes.chroot/usr/share/plasma/plasmoids/org.linuxtahoe.*` son los dos widgets del escritorio.
+- `includes.chroot/usr/bin/linux-tahoe-apariencia` aplica la intensidad del vidrio y el modo
+  día/noche; el módulo de Preferencias (`usr/share/linux-tahoe/src/kcm-apariencia`, compilado
+  por el hook `0030`) y el Centro de control lo usan. Ver [docs/APARIENCIA.md](docs/APARIENCIA.md).
 - `includes.chroot/etc/xdg/*` fija los defaults del sistema (colores, íconos, fuentes,
   decoración de ventanas, efectos, atajos).
 - El hook `0010` baja WhiteSur desde GitHub (`vinceliuice`). Para fijar versiones, exportar
@@ -78,6 +87,8 @@ linux-tahoe/
 
 ## Licencias y marcas
 
-El logo y el fondo de pantalla son originales de este proyecto (CC BY-SA 4.0). Los temas
+El logo y el fondo "LinuxTahoe" son originales de este proyecto (CC BY-SA 4.0). Los fondos
+del Golden Gate son fotos con licencia libre de sus autores: ver
+[assets/wallpaper/CREDITOS.md](assets/wallpaper/CREDITOS.md). Los temas
 WhiteSur son GPL-3.0. No se incluye ningún logo, fondo, fuente ni ícono propietario de Apple.
 Este proyecto no está afiliado a Apple Inc.
