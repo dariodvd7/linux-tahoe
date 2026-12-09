@@ -5,6 +5,8 @@ keyboard-configuration
 console-setup
 user-setup
 network-manager
+# Hora por red (sin esto timedatectl queda en "NTP service: n/a")
+systemd-timesyncd
 bluez
 pipewire-audio
 wireplumber

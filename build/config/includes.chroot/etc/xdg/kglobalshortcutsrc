@@ -1,3 +1,0 @@
-# Cmd+Espacio abre la búsqueda (KRunner), como Spotlight
-[services][org.kde.krunner.desktop]
-_launch=Meta+Space\tAlt+Space\tAlt+F2\tSearch

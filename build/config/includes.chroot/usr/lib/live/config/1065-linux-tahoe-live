@@ -57,6 +57,24 @@ AutoSuspendAction=0
 EOF2
 
 	chown -R "${LIVE_USERNAME}:${LIVE_USERNAME}" "${_CFG}"
+
+	# Ícono "Instalar Linux Tahoe" en el escritorio. El autostart de Debian lo copia a
+	# $(xdg-user-dir DESKTOP), pero en una máquina rápida corre antes de que
+	# xdg-user-dirs cree ~/Escritorio y termina en ~/Desktop, que Plasma no muestra.
+	# Se crean las carpetas del usuario acá, con el idioma de la sesión, y se copia
+	# el lanzador ya mismo.
+	_LANG="$(sed -n 's/^LANG=//p' /etc/default/locale 2>/dev/null | tr -d '"')"
+	runuser -u "${LIVE_USERNAME}" -- env HOME="/home/${LIVE_USERNAME}" LANG="${_LANG:-es_AR.UTF-8}" \
+		xdg-user-dirs-update >/dev/null 2>&1 || true
+	_DESKTOP="$(runuser -u "${LIVE_USERNAME}" -- env HOME="/home/${LIVE_USERNAME}" xdg-user-dir DESKTOP 2>/dev/null)"
+	_LAUNCHER="/usr/share/applications/calamares-install-debian.desktop"
+	if [ -n "${_DESKTOP}" ] && [ -f "${_LAUNCHER}" ]
+	then
+		runuser -u "${LIVE_USERNAME}" -- mkdir -p "${_DESKTOP}"
+		runuser -u "${LIVE_USERNAME}" -- cp "${_LAUNCHER}" "${_DESKTOP}/"
+		chmod +x "${_DESKTOP}/calamares-install-debian.desktop"
+	fi
+
 	touch /var/lib/live/config/linux-tahoe-live
 }
 
